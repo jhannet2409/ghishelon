@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ghishel Modas - Catálogo</title>
+
+  <!-- Font Awesome & Google Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --vinho: #6a0f1e; /* cor principal vinho */
+      --vinho-dark: #541114;
+      --white: #ffffff;
+      --muted: #f5f2f2;
+      --text: #2b2b2b;
+      --shadow: 0 6px 20px rgba(106,15,30,0.08);
+      --radius: 14px;
+      --card-padding: 20px;
+      --swatch-size: 20px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(to bottom, var(--white), #fbf7f8);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Top promo */
+    .promo-bar{
+      background: linear-gradient(90deg, var(--vinho-dark), var(--vinho));
+      color: var(--white);
+      text-align:center;
+      padding:10px 12px;
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 24px;
+      background:var(--white);
+      border-bottom: 1px solid #efe7e8;
+      position: sticky;
+      top:0;
+      z-index:5;
+    }
+
+    .logo{
+      font-size:26px;
+      color:var(--vinho);
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:22px;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color: #333;
+      font-weight:500;
+    }
+    nav a:hover{ color: var(--vinho-dark) }
+
+    /* banner */
+    .banner{
+      padding:56px 24px;
+      text-align:center;
+      background:linear-gradient(0deg, rgba(126, 3, 23, 0.894), rgba(255, 255, 255, 0));
+      border-bottom: 1px solid #f0e9ea;
+    }
+    .banner h1{
+      margin:0;
+      font-size:36px;
+      color:var(--vinho);
+      letter-spacing:2px;
+    }
+    .banner p{ margin-top:6px; color:#840404; font-size:15px }
+
+    main{
+      max-width:1150px;
+      margin:34px auto;
+      padding:0 18px 80px;
+    }
+
+    .heading{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .heading h2{
+      margin:0;
+      font-size:22px;
+      text-transform:uppercase;
+      color:var(--vinho-dark);
+      letter-spacing:1px;
+    }
+    .heading p{ margin:0; color:#666; font-size:14px }
+
+    /* produtos grid */
+    .produtos{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .produto{
+      background:var(--white);
+      padding: var(--card-padding);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .28s ease, box-shadow .28s ease;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 440px; /* mantém alinhamento agradável */
+      position:relative;
+    }
+    .produto:hover{
+      transform: translateY(-10px);
+      box-shadow: 0 18px 50px rgba(106,15,30,0.12);
+    }
+
+    /* imagem com swap (frente/costas) */
+    .img-wrap{
+      position:relative;
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+      /* aspect ratio: 4:5 (mantém altura consistente) */
+      padding-top: 125%; /* 4:5 -> 80% ; here 125% gives tall boxes; adjust visually */
+      background:linear-gradient(180deg,#fff,#fbf7f8);
+      box-shadow: inset 0 -8px 20px rgba(0,0,0,0.02);
+    }
+    .img-wrap img{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition: opacity .35s ease, transform .35s ease;
+      display:block;
+    }
+    /* back image hidden, shown on hover */
+    .img-wrap img.back{ opacity:0; transform:scale(1.02) translateY(6px) }
+    .img-wrap:hover img.front{ opacity:0; transform:scale(0.98) translateY(-4px) }
+    .img-wrap:hover img.back{ opacity:1; transform:scale(1) translateY(0) }
+
+    .produto h3{ margin:0; font-size:20px; color: var(--vinho-dark); text-align:center; }
+    .produto .price{ text-align:center; font-weight:700; color:#222; margin-top:6px; font-size:16px }
+
+    /* paleta de cores (swatches) */
+    .paleta{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:6px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .cor{
+      width:var(--swatch-size);
+      height:var(--swatch-size);
+      border-radius:50%;
+      border:2px solid #efe6e7;
+      box-shadow: 0 4px 10px rgba(17,17,17,0.04);
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cor:hover{ transform:scale(1.12); box-shadow: 0 8px 20px rgba(17,17,17,0.08) }
+
+    /* botão comprar */
+    .btn-wrap{ text-align:center; margin-top:auto; }
+    .whatsapp-link{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--vinho-dark),var(--vinho));
+      color:var(--white);
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: 0 8px 22px rgba(106,15,30,0.12);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .whatsapp-link i{ font-size:18px }
+    .whatsapp-link:hover{ transform:translateY(-4px); opacity:.96 }
+
+    /* fixed social icons */
+    .social{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      z-index:60;
+    }
+    .social a{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      color:#fff;
+      font-size:20px;
+    }
+    .social a.wh{
+      background:#25D366;
+    }
+    .social a.ig{
+      background:linear-gradient(45deg,#e1306c,#c32aa3);
+    }
+
+    /* footer info */
+    footer{
+      max-width:1150px;
+      margin:28px auto 80px;
+      padding:20px;
+      text-align:center;
+      color:#594949;
+      font-size:14px;
+      background:transparent;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      header{ padding:14px }
+      .banner{ padding:36px 12px }
+      .produto{ min-height:480px }
+      .img-wrap{ padding-top:125% }
+    }
+
+    /* Custom swatch helpers for poá (poa = poá) */
+    .poa-white{
+      background: radial-gradient(circle at 10px 10px, #222 4px, transparent 5px), #ffffff;
+      background-size: 16px 16px;
+    }
+    .poa-black{
+      background: radial-gradient(circle at 6px 6px, #fff 3px, transparent 3px), #000;
+      background-size: 12px 12px;
+    }
+
+    /* small labels under images optionally (keeps compact) */
+    .meta{
+      text-align:center;
+      font-size:13px;
+      color:#666;
+      margin-top:6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar"><strong>BEM-VINDOS A NOSSA LOJA 🥰</strong></div>
+
+  <header>
+    <div class="logo">Ghishel Modas</div>
+    <nav>
+      <ul>
+        <li><a href="#">Blusas</a></li>
+        <li><a href="#">Bodys</a></li>
+        <li><a href="#">Vestidos</a></li>
+        <li><a href="#">Conjuntos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h1>GHISHEL MODAS</h1>
+    <p><strong>Atacado</strong></p>
+  </section>
+
+  <main>
+    <div class="heading">
+      <h2>Destaques</h2>
+    </div>
+
+    <div class="produtos">
+
+      <!-- 1 - Multi Formas -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="multi1.jpeg" alt="Multi formas - frente">
+          <img class="back"  src="multi2.jpeg" alt="Multi formas - costas">
+        </div>
+        <h3>Multi formas</h3>
+        <div class="price">R$18,00</div>
+
+        <div class="paleta">
+          <!-- preto, branco, marrom, azul marinho, azul bebe, amarelo, vermelho, rosa -->
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20produto%20Multi%20formas%20-%20R%2418%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 2 - Body Costa Nua -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="body.jpeg" alt="Body costa nua - frente">
+          <img class="back"  src="body2.jpeg" alt="Body costa nua - costas">
+        </div>
+        <h3>Body costa nua</h3>
+        <div class="price">R$20,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20produto%20Body%20Costa%20Nua%20-%20R%2420%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 3 - Drapeado Costa Nua -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="costa2.jpeg" alt="Drapeado costa nua - frente">
+          <img class="back"  src="costa 1.jpeg" alt="Drapeado costa nua - costas">
+        </div>
+        <h3>Drapeado costa nua</h3>
+        <div class="price">R$25,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20produto%20Drapeado%20Costa%20Nua%20-%20R%2425%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 4 - Drapeado Duplo -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="duplo1.jpeg" alt="Drapeado duplo - frente">
+          <img class="back"  src="duplo2.jpeg" alt="Drapeado duplo - costas">
+        </div>
+        <h3>Drapeado duplo</h3>
+        <div class="price">R$25,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20produto%20Drapeado%20Duplo%20-%20R%2425%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 5 - Blusa Tomara que Caia (com vinho e bege extras) -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="tomara1.jpeg" alt="Blusa tomara que caia - frente">
+          <img class="back"  src="tomara2.jpeg" alt="Blusa tomara que caia - costas">
+        </div>
+        <h3>Blusa tomara que caia</h3>
+        <div class="price">R$10,00</div>
+
+        <div class="paleta">
+          <!-- padrão + vinho e bege -->
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+          <div class="cor" style="background:#6a0f1e"></div> <!-- vinho -->
+          <div class="cor" style="background:#e6d6c8"></div> <!-- bege -->
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20a%20Blusa%20Tomara%20que%20Caia%20-%20R%2410%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 6 - Cigana Costa Nua (paleta vinho, preto, bege, marrom) -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="cigana.jpeg" alt="Cigana - frente">
+          <img class="back"  src="cigana2.jpeg" alt="Cigana - costas">
+        </div>
+        <h3>Cigana costa nua</h3>
+        <div class="price">R$15,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#6a0f1e"></div> <!-- vinho -->
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#e6d6c8"></div> <!-- bege -->
+          <div class="cor" style="background:#5C3A2E"></div> <!-- marrom -->
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20a%20Cigana%20Costa%20Nua%20-%20R%2415%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 7 - Vestido Midi (mesmas cores da cigana) -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="regatafrente.jpeg" alt="Top faixas - frente">
+          <img class="back"  src="ragatacosta.jpeg" alt="Top faixas - costas">
+        </div>
+        <h3>Body regata</h3>
+        <div class="price">R$18,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#ec8798"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20body%20Regata%20-%20R%2418%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 8 - Body Coringa -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="coringa1.jpeg" alt="Body coringa - frente">
+          <img class="back"  src="coringa2.jpeg" alt="Body coringa - costas">
+        </div>
+        <h3>Body coringa</h3>
+        <div class="price">R$20,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+          <div class="cor" style="background:#0b2545"></div>
+          <div class="cor" style="background:#bfeaff"></div>
+          <div class="cor" style="background:#f6e17a"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20Body%20Coringa%20-%20R%2420%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 9 - Top Faixas -->
+       <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="midifrente.jpeg" alt="Vestido midi - frente">
+          <img class="back"  src="midicosta.jpeg" alt="Vestido midi - costas">
+        </div>
+        <h3>Vestido longuete</h3>
+        <div class="price">R$40,00</div>
+
+        <div class="paleta">
+          <div class="cor" style="background:#6a0f1e"></div>
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#e6d6c8"></div>
+          <div class="cor" style="background:#5C3A2E"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20Vestido%20Midi%20-%20R%2440%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- 10 - Conjunto de Duas (antigo Conjunto Verão) - com poá -->
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="conjunto1.jpeg" alt="Conjunto de duas - frente">
+          <img class="back"  src="conjuntocosta.jpeg" alt="Conjunto de duas - costas">
+          <img class="front"  src="poafrente.jpeg" alt="Conjunto de duas - frente">
+          <img class="back"  src="poacosta.jpeg" alt="Conjunto de duas - costas">
+        </div>
+        <h3>Conjunto de Duas</h3>
+        <div class="price">R$40,00</div>
+
+        <div class="paleta">
+          <!-- poa branco, poa preto, preto, branco, vermelho e rosa -->
+          <div class="cor poa-white" title="Poá branco"></div>
+          <div class="cor poa-black" title="Poá preto"></div>
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f497a8"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20Conjunto%20de%20Duas%20-%20R%2440%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <article class="produto">
+        <div class="img-wrap">
+          <img class="front" src="frenteunica.jpeg" alt="Conjunto de duas - frente">
+          <img class="back"  src="vestidounico.jpeg" alt="Conjunto de duas - costas">
+        </div>
+        <h3>Vestido Frente Unica</h3>
+        <div class="price">R$60,00</div>
+
+        <div class="paleta">
+          <!-- poa branco, poa preto, preto, branco, vermelho e rosa -->
+          <div class="cor poa-white" title="Poá branco"></div>
+          <div class="cor poa-black" title="Poá preto"></div>
+          <div class="cor" style="background:#000"></div>
+          <div class="cor" style="background:#fff; border:1px solid #ddd"></div>
+          <div class="cor" style="background:#c41e3a"></div>
+          <div class="cor" style="background:#f9a2b2"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <a class="whatsapp-link" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20gostaria%20de%20comprar%20o%20vestido%20frente%20unica%20-%20R%2460%2C00" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Comprar no WhatsApp
+          </a>
+        </div>
+      </article>
+        </div> <!-- /produtos -->
+  </main>
+
+  <footer>
+    <p>
+   <h3><b>@Tecido: Poliamida Fluit micro fibra e Romantic • Tecido plano: Viscolinho - Moda Feminina • Fabricação própria</b></h3>
+    </p>
+  </footer>
+
+  <!-- Ícones fixos -->
+  <div class="social" aria-hidden="true">
+    <!-- WhatsApp (fixo) -->
+    <a class="wh" href="https://wa.me/5511961066191?text=Ol%C3%A1%2C%20vim%20pelo%20cat%C3%A1logo%20Ghishel%20Modas!" target="_blank" rel="noopener" title="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <!-- Instagram -->
+    <a class="ig" href="https://www.instagram.com/ghishel_modas?igsh=ZG1vbmVnMHhsZnVy" target="_blank" rel="noopener" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+
+  <!-- OPTIONAL: small script to stop image dragging & enhance mobile tap (no external libs) -->
+  <script>
+    // disable image drag for better UX
+    document.querySelectorAll('img').forEach(img => {
+      img.setAttribute('draggable','false');
+    });
+
+    // improve touch on mobile: swap on tap (first tap shows back, second tap follows link)
+    document.querySelectorAll('.img-wrap').forEach(wrapper => {
+      wrapper.addEventListener('touchstart', function(e){
+        const front = wrapper.querySelector('img.front');
+        const back  = wrapper.querySelector('img.back');
+        if(front && back && getComputedStyle(back).opacity === "0"){
+          // show back quickly on first tap
+          front.style.opacity = 0;
+          back.style.opacity = 1;
+          e.preventDefault();
+        }
+      }, {passive:false});
+    });
+  </script>
+</body>
+</html>
